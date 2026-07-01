@@ -5,18 +5,19 @@ import {
   Phone,
   Mail,
   MapPin,
-  Clock,
   Shield,
   Building2,
   ChevronRight,
   Plus,
   Minus,
-  Send,
   HardHat,
   Factory,
-  Warehouse,
-  Layers,
+  Clock,
   CheckCircle2,
+  Layers,
+  Zap,
+  Leaf,
+  Settings,
 } from 'lucide-react';
 
 function App() {
@@ -31,17 +32,33 @@ function App() {
         e.preventDefault();
         const id = target.getAttribute('href')?.slice(1);
         const element = document.getElementById(id || '');
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
+        if (element) element.scrollIntoView({ behavior: 'smooth' });
       }
     };
     document.addEventListener('click', handleAnchorClick);
     return () => document.removeEventListener('click', handleAnchorClick);
   }, []);
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const nome = data.get('nome') as string;
+    const empresa = data.get('empresa') as string;
+    const whatsapp = data.get('whatsapp') as string;
+    const email = data.get('email') as string;
+    const tipo = data.get('tipo') as string;
+    const area = data.get('area') as string;
+
+    const msg = `Olá! Gostaria de solicitar um orçamento.
+
+*Nome:* ${nome}
+*Empresa:* ${empresa || 'Não informado'}
+*WhatsApp:* ${whatsapp}
+*E-mail:* ${email}
+*Tipo de estrutura:* ${tipo}
+*Área / Cidade:* ${area || 'Não informado'}`;
+
+    window.open(`https://wa.me/5548999773095?text=${encodeURIComponent(msg)}`, '_blank');
     setFormSubmitted(true);
   };
 
@@ -53,48 +70,36 @@ function App() {
     { label: 'FAQ', href: '#faq' },
   ];
 
-  const products = [
-    {
-      title: 'Galpão Industrial',
-      description: 'Estrutura robusta para manufatura, montagem e operações pesadas. Vãos livres de até 40 m sem pilares internos.',
-      tags: ['Vão livre', 'Pé-direito alto', 'Ponte rolante'],
-      thumb: 'industrial',
-    },
-    {
-      title: 'Armazém & Câmara Fria',
-      description: 'Projetado para armazenagem de insumos agrícolas, alimentos e produtos refrigerados com isolamento eficiente.',
-      tags: ['Frigorífico', 'Silos', 'Câmara fria'],
-      thumb: 'warehouse',
-    },
-    {
-      title: 'Centro de Distribuição',
-      description: 'Layout otimizado para operações logísticas com docas de carga/descarga, área de cross-docking e escritório integrado.',
-      tags: ['Docas', 'Mezanino', 'E-commerce'],
-      thumb: 'logistics',
-    },
-    {
-      title: 'Expansão Modular',
-      description: 'Sistema que permite ampliar a estrutura existente sem paralisar as operações. Crescimento planejado com perfeita integração.',
-      tags: ['Modular', 'Sem parar', 'Planejado'],
-      thumb: 'expansion',
-    },
+  const features = [
+    { icon: Shield, label: 'Durável', desc: 'Vida útil de 50+ anos sem manutenção estrutural' },
+    { icon: Zap, label: 'Rápido', desc: 'Até 40% mais rápido que construção convencional' },
+    { icon: Settings, label: 'Resistente', desc: 'Fabricado para ambientes agressivos e cargas pesadas' },
+    { icon: Leaf, label: 'Sustentável', desc: 'Concreto reciclável com menor impacto ambiental' },
+    { icon: Layers, label: 'Modular', desc: 'Expansão planejada sem parar as operações' },
+  ];
+
+  const solutions = [
+    { label: 'Galpão Industrial', color: '#2C3035', accent: '#E85D1A', photo: '/galpao industrial.png' },
+    { label: 'Armazém & Câmara Fria', color: '#1E2226', accent: '#E85D1A', photo: '/camera fria.png' },
+    { label: 'Centro de Distribuição', color: '#3A3F45', accent: '#E85D1A', photo: '/centro de distribuiçao.png' },
+    { label: 'Estrutura Modular', color: '#2C3035', accent: '#E85D1A', photo: '/estrutura modelar.png' },
   ];
 
   const processSteps = [
     { num: '01', title: 'Visita técnica', desc: 'Engenheiro vai até o terreno para levantar dados, entender a operação e identificar condicionantes do projeto.' },
-    { num: '02', title: 'Anteprojeto', desc: 'Planta baixa, cortes e memorial descritivo apresentados em até 5 dias úteis, com 2 rodadas de revisão inclusas.' },
-    { num: '03', title: 'Fabricação', desc: 'Peças produzidas em fábrica própria com controle de qualidade ABNT NBR 9062. Rastreabilidade total por lote.' },
-    { num: '04', title: 'Montagem', desc: 'Equipe especializada monta a estrutura em campo. Cronograma semanal compartilhado com o cliente via app.' },
-    { num: '05', title: 'Entrega e laudo', desc: 'Vistoria final com laudo de conformidade estrutural e garantia de 5 anos na estrutura, documentada em contrato.' },
+    { num: '02', title: 'Anteprojeto', desc: 'Planta baixa, cortes e memorial descritivo em até 5 dias úteis, com 2 rodadas de revisão inclusas.' },
+    { num: '03', title: 'Fabricação', desc: 'Peças produzidas em fábrica própria com controle ABNT NBR 9062. Rastreabilidade total por lote.' },
+    { num: '04', title: 'Montagem', desc: 'Equipe especializada em campo. Cronograma semanal compartilhado com o cliente.' },
+    { num: '05', title: 'Entrega e laudo', desc: 'Vistoria final com laudo de conformidade estrutural e garantia de 5 anos documentada em contrato.' },
   ];
 
   const diferenciais = [
-    { icon: Shield, title: 'Concreto que resiste ao tempo', desc: 'Vida útil projetada de 50+ anos. O pré-moldado de concreto não enferruja, não precisa de pintura e mantém resistência estrutural mesmo em ambientes agressivos.' },
-    { icon: Clock, title: 'Até 40% mais rápido', desc: 'As peças chegam prontas da fábrica. A montagem é paralela à fundação, comprimindo cronogramas que levariam meses para semanas.' },
-    { icon: HardHat, title: 'Custo previsível', desc: 'Orçamento fechado antes do início da obra. Sem aditivos por variações climáticas ou retrabalho — a fábrica controla o ambiente de produção.' },
-    { icon: Building2, title: 'Projeto BIM completo', desc: 'Entregamos o modelo digital 3D da estrutura, facilitando aprovações na prefeitura e futuras integrações de instalações.' },
-    { icon: Factory, title: 'Fábrica própria no Sul', desc: 'Produção e qualidade sob controle total. Visitamos clientes e temos rastreabilidade de cada peça — sem intermediários de fábrica.' },
-    { icon: CheckCircle2, title: 'Garantia contratual de 5 anos', desc: 'Laudo estrutural pós-obra e garantia registrada em contrato. Em caso de qualquer não-conformidade estrutural, mobilizamos sem custo.' },
+    { icon: Shield, title: 'Concreto que resiste ao tempo', desc: 'Vida útil de 50+ anos. Não enferruja, não precisa de pintura e mantém resistência em ambientes agressivos.' },
+    { icon: Clock, title: 'Até 40% mais rápido', desc: 'Peças chegam prontas da fábrica. Montagem paralela à fundação comprime meses em semanas.' },
+    { icon: HardHat, title: 'Custo previsível', desc: 'Orçamento fechado antes do início da obra. Sem aditivos — a fábrica controla o ambiente de produção.' },
+    { icon: Building2, title: 'Projeto BIM completo', desc: 'Modelo digital 3D da estrutura, facilitando aprovações na prefeitura e futuras integrações.' },
+    { icon: Factory, title: 'Fábrica própria no Sul', desc: 'Produção e qualidade sob controle total. Rastreabilidade de cada peça — sem intermediários.' },
+    { icon: CheckCircle2, title: 'Garantia contratual de 5 anos', desc: 'Laudo estrutural pós-obra e garantia em contrato. Qualquer não-conformidade: mobilizamos sem custo.' },
   ];
 
   const metrics = [
@@ -117,281 +122,224 @@ function App() {
       role: 'Sócia-diretora — FrigoBom, SC',
     },
     {
-      quote: 'Comparei com estrutura metálica e com a construção convencional. O pré-moldado saiu 28% mais barato no total de custo de vida em 20 anos. A decisão foi técnica, não de preço.',
+      quote: 'Comparei com estrutura metálica e construção convencional. O pré-moldado saiu 28% mais barato no total de custo de vida em 20 anos. A decisão foi técnica, não de preço.',
       author: 'Roberto Perini',
       role: 'CEO — Logística Sul, PR',
     },
   ];
 
   const faqs = [
-    { q: 'Qual é o prazo médio de obra?', a: 'Depende do porte e da complexidade. Galpões de até 1.500 m² ficam prontos em 60 a 90 dias após aprovação do projeto. Estruturas maiores de 5.000 m² costumam ser entregues em 4 a 6 meses. O cronograma é formalizado no contrato.' },
-    { q: 'O pré-moldado é mais resistente que a estrutura metálica?', a: 'Em ambientes corrosivos (agroindústria, frigoríficos, proximidade do mar), o concreto leva vantagem por não precisar de proteção anticorrosão contínua. Para cargas dinâmicas muito elevadas (pontes rolantes acima de 20 t), avaliamos caso a caso qual sistema é mais adequado tecnicamente e economicamente.' },
-    { q: 'Vocês fazem o projeto elétrico, hidráulico e de cobertura?', a: 'Entregamos a estrutura principal completa. Para instalações complementares, temos parceiros certificados de confiança que trabalham de forma integrada ao nosso cronograma, ou podemos coordenar o projeto global contratado por você.' },
-    { q: 'Como funciona o pagamento?', a: 'Seguimos um modelo baseado em etapas: sinal na assinatura do contrato, parcela na aprovação do projeto, pagamentos vinculados à entrega de peças e montagem, e saldo na entrega final com laudo. Condições específicas são negociadas para cada projeto.' },
-    { q: 'Atendem em todo o Brasil?', a: 'Sim. Nossa base de operações fica no Sul, mas atendemos projetos em todo o território nacional. Projetos fora da região Sul têm especificações logísticas avaliadas no orçamento.' },
-    { q: 'A estrutura pode ser ampliada no futuro?', a: 'Absolutamente. Todo projeto é entregue com previsão de expansão documentada — tanto pela modulação das peças quanto pela reserva de carga na fundação. Isso garante que a ampliação futura não exija demolição ou reforço não planejado.' },
+    { q: 'Qual é o prazo médio de obra?', a: 'Depende do porte e complexidade. Galpões até 1.500 m² ficam prontos em 60 a 90 dias após aprovação do projeto. Estruturas maiores de 5.000 m² costumam ser entregues em 4 a 6 meses. O cronograma é formalizado no contrato.' },
+    { q: 'O pré-moldado é mais resistente que a estrutura metálica?', a: 'Em ambientes corrosivos (agroindústria, frigoríficos, proximidade do mar), o concreto leva vantagem por não precisar de proteção anticorrosão contínua. Para cargas dinâmicas muito elevadas, avaliamos caso a caso qual sistema é mais adequado.' },
+    { q: 'Vocês fazem o projeto elétrico, hidráulico e de cobertura?', a: 'Entregamos a estrutura principal completa. Para instalações complementares, temos parceiros certificados que trabalham integrados ao nosso cronograma.' },
+    { q: 'Como funciona o pagamento?', a: 'Modelo baseado em etapas: sinal na assinatura, parcela na aprovação do projeto, pagamentos na entrega de peças e montagem, e saldo na entrega final com laudo. Condições negociadas para cada projeto.' },
+    { q: 'Atendem em todo o Brasil?', a: 'Sim. Nossa base fica no Sul, mas atendemos projetos em todo o território nacional. Projetos fora da região Sul têm especificações logísticas avaliadas no orçamento.' },
+    { q: 'A estrutura pode ser ampliada no futuro?', a: 'Absolutamente. Todo projeto é entregue com previsão de expansão documentada — tanto pela modulação das peças quanto pela reserva de carga na fundação.' },
   ];
 
   const clientLogos = ['LOGÍSTICA SUL', 'FRIGOBOM', 'AGROTEC GRÃOS', 'TRANS CAXIAS', 'METALÚRGICA REX', 'ROTA DISTRIBUIDORA'];
 
-  const ProductThumb = ({ type }: { type: string }) => {
-    if (type === 'industrial') {
-      return (
-        <svg viewBox="0 0 280 160" fill="none" className="w-full h-full">
-          <rect x="20" y="100" width="240" height="6" fill="#8A8A82"/>
-          <rect x="20" y="50" width="8" height="50" fill="#5C5C58"/>
-          <rect x="252" y="50" width="8" height="50" fill="#5C5C58"/>
-          <rect x="70" y="55" width="6" height="45" fill="#8A8A82"/>
-          <rect x="140" y="55" width="6" height="45" fill="#8A8A82"/>
-          <rect x="204" y="55" width="6" height="45" fill="#8A8A82"/>
-          <polygon points="140,18 20,50 260,50" fill="#2C3035"/>
-          <rect x="20" y="50" width="240" height="7" fill="#3A3F45"/>
-          <rect x="100" y="68" width="80" height="32" fill="#1E2226" stroke="#8A8A82" strokeWidth="1.5"/>
-        </svg>
-      );
-    }
-    if (type === 'warehouse') {
-      return (
-        <svg viewBox="0 0 280 160" fill="none" className="w-full h-full">
-          <rect x="10" y="100" width="260" height="6" fill="#8A8A82"/>
-          <rect x="10" y="50" width="8" height="50" fill="#5C5C58"/>
-          <rect x="262" y="50" width="8" height="50" fill="#5C5C58"/>
-          <rect x="10" y="50" width="260" height="7" fill="#3A3F45"/>
-          <rect x="10" y="57" width="260" height="3" fill="#E85D1A" opacity="0.5"/>
-          <rect x="40" y="64" width="50" height="36" fill="#1E2226" stroke="#8A8A82" strokeWidth="1"/>
-          <rect x="100" y="64" width="50" height="36" fill="#1E2226" stroke="#8A8A82" strokeWidth="1"/>
-          <rect x="160" y="64" width="50" height="36" fill="#1E2226" stroke="#8A8A82" strokeWidth="1"/>
-          <rect x="220" y="64" width="30" height="36" fill="#1E2226" stroke="#8A8A82" strokeWidth="1"/>
-          <rect x="110" y="38" width="60" height="12" fill="#3A3F45"/>
-          <polygon points="140,12 90,38 190,38" fill="#2C3035"/>
-        </svg>
-      );
-    }
-    if (type === 'logistics') {
-      return (
-        <svg viewBox="0 0 280 160" fill="none" className="w-full h-full">
-          <rect x="10" y="100" width="260" height="6" fill="#8A8A82"/>
-          <rect x="10" y="35" width="8" height="65" fill="#5C5C58"/>
-          <rect x="262" y="35" width="8" height="65" fill="#5C5C58"/>
-          <rect x="10" y="35" width="260" height="8" fill="#2C3035"/>
-          <rect x="10" y="35" width="260" height="3" fill="#E85D1A" opacity="0.4"/>
-          <rect x="35" y="60" width="44" height="40" fill="#1E2226" stroke="#8A8A82" strokeWidth="1"/>
-          <rect x="90" y="60" width="100" height="40" fill="#1E2226" stroke="#8A8A82" strokeWidth="1.5"/>
-          <rect x="201" y="60" width="44" height="40" fill="#1E2226" stroke="#8A8A82" strokeWidth="1"/>
-          <rect x="100" y="43" width="80" height="17" fill="#3A3F45"/>
-          <text x="140" y="54" textAnchor="middle" fill="#E85D1A" fontFamily="Inter,sans-serif" fontSize="7" fontWeight="600">DOCK</text>
-        </svg>
-      );
-    }
-    if (type === 'expansion') {
-      return (
-        <svg viewBox="0 0 280 160" fill="none" className="w-full h-full">
-          <rect x="20" y="100" width="100" height="6" fill="#8A8A82"/>
-          <rect x="160" y="100" width="100" height="6" fill="#8A8A82"/>
-          <rect x="20" y="50" width="100" height="50" fill="#3A3F45" opacity="0.4" stroke="#5C5C58" strokeWidth="1"/>
-          <rect x="160" y="60" width="100" height="40" fill="#3A3F45" opacity="0.3" stroke="#5C5C58" strokeWidth="1"/>
-          <rect x="20" y="50" width="100" height="6" fill="#2C3035"/>
-          <rect x="160" y="60" width="100" height="5" fill="#2C3035"/>
-          <rect x="30" y="56" width="30" height="44" fill="#1E2226" stroke="#8A8A82" strokeWidth="1"/>
-          <rect x="120" y="65" width="40" height="35" fill="#E85D1A" opacity="0.15" stroke="#E85D1A" strokeWidth="1"/>
-          <text x="140" y="86" textAnchor="middle" fill="#E85D1A" fontFamily="Inter,sans-serif" fontSize="8">FUTURO</text>
-        </svg>
-      );
-    }
-    return null;
+  /* ─── Architectural SVG visuals ─── */
+
+  const SolutionCard = ({ color, accent, index }: { label?: string; color: string; accent: string; index: number }) => {
+    const patterns = [
+      /* vertical lines */ (
+        <g key="p">
+          {[30,55,80,105,130].map(x => <line key={x} x1={x} y1="10" x2={x} y2="130" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>)}
+          <rect x="0" y="90" width="160" height="40" fill="rgba(0,0,0,0.3)"/>
+          <rect x="0" y="10" width="160" height="30" fill="rgba(0,0,0,0.2)"/>
+        </g>
+      ),
+      /* horizontal panels */ (
+        <g key="p">
+          {[25,45,65,85,105,125].map(y => <rect key={y} x="0" y={y} width="160" height="1" fill="rgba(255,255,255,0.06)"/>)}
+          <rect x="20" y="30" width="120" height="70" fill="rgba(0,0,0,0.25)"/>
+        </g>
+      ),
+      /* diagonal grid */ (
+        <g key="p">
+          {[-20,0,20,40,60,80,100,120,140,160].map(x => (
+            <line key={x} x1={x} y1="0" x2={x+80} y2="140" stroke="rgba(255,255,255,0.05)" strokeWidth="1"/>
+          ))}
+        </g>
+      ),
+      /* boxes */ (
+        <g key="p">
+          <rect x="10" y="20" width="60" height="80" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
+          <rect x="90" y="30" width="60" height="60" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
+          <rect x="50" y="50" width="60" height="40" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/>
+        </g>
+      ),
+      /* perforated */ (
+        <g key="p">
+          {Array.from({length: 4}, (_, row) =>
+            Array.from({length: 8}, (_, col) => (
+              <circle key={`${row}-${col}`} cx={10+col*20} cy={20+row*25} r="4" fill="rgba(255,255,255,0.06)"/>
+            ))
+          )}
+        </g>
+      ),
+    ];
+
+    return (
+      <svg viewBox="0 0 160 140" fill="none" className="w-full h-full">
+        <rect width="160" height="140" fill={color}/>
+        {patterns[index % patterns.length]}
+        <rect x="0" y="110" width="160" height="30" fill="rgba(0,0,0,0.5)"/>
+        <rect x="0" y="108" width="40" height="3" fill={accent}/>
+      </svg>
+    );
   };
 
   return (
     <div className="min-h-screen bg-[#FAFAF8] text-[#1A1A18]">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#1A1A18]/95 backdrop-blur-sm border-b border-white/10">
-        <div className="max-w-[1160px] mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#" className="font-heading text-2xl font-extrabold text-white">
-            ENGE<span className="text-[#E85D1A]">MAR</span>
-          </a>
 
+      {/* ── Navigation ── */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#1A1A18]/95 backdrop-blur-sm border-b border-white/10">
+        <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+          <a href="#" className="flex items-center">
+            <img
+              src="/WhatsApp Image 2026-06-30 at 14.24.09.jpeg"
+              alt="Engemar Pavilhão Pré-Moldados"
+              className="h-12 w-36 object-contain"
+              style={{ filter: 'invert(1)', mixBlendMode: 'screen' }}
+            />
+          </a>
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-white/70 hover:text-white text-sm font-medium transition-colors"
-              >
+              <a key={link.label} href={link.href} className="text-white/70 hover:text-white text-sm font-medium transition-colors">
                 {link.label}
               </a>
             ))}
           </div>
-
-          <a
-            href="#contato"
-            className="hidden sm:flex bg-[#E85D1A] hover:bg-[#C44E12] text-white px-5 py-2 rounded text-sm font-semibold transition-colors"
-          >
+          <a href="#contato" className="hidden sm:flex bg-[#E85D1A] hover:bg-[#C44E12] text-white px-5 py-2 rounded text-sm font-semibold transition-colors">
             Solicitar orçamento
           </a>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-white p-2"
-          >
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden text-white p-2">
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#1A1A18] border-t border-white/10 px-6 py-4">
             {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-white/70 hover:text-white text-sm font-medium"
-              >
+              <a key={link.label} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-white/70 hover:text-white text-sm font-medium">
                 {link.label}
               </a>
             ))}
-            <a
-              href="#contato"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block mt-4 bg-[#E85D1A] text-white text-center py-2 rounded text-sm font-semibold"
-            >
+            <a href="#contato" onClick={() => setMobileMenuOpen(false)} className="block mt-4 bg-[#E85D1A] text-white text-center py-2 rounded text-sm font-semibold">
               Solicitar orçamento
             </a>
           </div>
         )}
       </nav>
 
-      {/* Hero */}
-      <section className="min-h-screen bg-[#2C3035] pt-16 relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(232,93,26,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(232,93,26,0.08) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
+      {/* ── Hero — full-bleed photo background ── */}
+      <section className="relative pt-16 min-h-screen flex flex-col">
+        {/* Background photo */}
+        <img
+          src="/ChatGPT Image 30 de jun. de 2026, 13_35_58.png"
+          alt="Pavilhão industrial pré-moldado"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
+        {/* Dark gradient overlay — bottom-heavy so photo reads at top */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1A1A18]/90 via-[#1A1A18]/60 to-[#1A1A18]/20"/>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A18]/80 via-transparent to-transparent"/>
 
-        <div className="max-w-[1160px] mx-auto px-6 py-20 lg:py-28 relative grid lg:grid-cols-2 gap-10 items-center">
-          <div className="animate-slide-in-left">
-            <div className="inline-flex items-center gap-2 bg-[#E85D1A]/15 border border-[#E85D1A]/35 text-[#F5894E] px-3 py-1.5 text-xs font-semibold tracking-wider uppercase mb-6 rounded-sm">
+        {/* Content */}
+        <div className="relative flex-1 flex flex-col justify-center max-w-[1200px] mx-auto w-full px-8 lg:px-16 py-20 lg:py-28">
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2 bg-[#E85D1A]/15 border border-[#E85D1A]/30 text-[#F5894E] px-3 py-1.5 text-xs font-semibold tracking-widest uppercase mb-8 rounded-sm w-fit">
               <ChevronRight className="w-3 h-3" />
               Engenharia em pré-moldado
             </div>
 
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-none text-white mb-5">
-              Pavilhões industriais que{' '}
-              <span className="text-[#E85D1A] block mt-1">duram décadas.</span>
+            <h1 className="font-heading font-extrabold leading-none text-white mb-4" style={{fontSize: 'clamp(2.8rem, 6vw, 5rem)'}}>
+              PAVILHÕES<br/>INDUSTRIAIS
+              <span className="text-[#E85D1A] block">QUE DURAM<br/>DÉCADAS.</span>
             </h1>
 
-            <p className="text-white/65 text-lg leading-relaxed mb-8 max-w-md">
-              Estruturas pré-moldadas de concreto para galpões, armazéns e centros logísticos. Do projeto executivo à entrega com chave na mão — mais rápido, mais sólido, mais econômico.
+            <p className="text-white/65 text-base lg:text-lg leading-relaxed mb-10 max-w-sm">
+              Estruturas pré-moldadas de concreto para galpões, armazéns e centros logísticos. Do projeto executivo à entrega com chave na mão.
             </p>
 
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="#contato"
-                className="bg-[#E85D1A] hover:bg-[#C44E12] text-white px-6 py-3 rounded font-semibold transition-colors"
-              >
+            <div className="flex flex-wrap gap-3 mb-12">
+              <a href="#contato" className="bg-[#E85D1A] hover:bg-[#C44E12] text-white px-7 py-3.5 rounded font-semibold transition-colors text-sm">
                 Solicitar orçamento grátis
               </a>
-              <a
-                href="#processo"
-                className="border border-white/25 hover:border-white/50 text-white/80 hover:text-white px-6 py-3 rounded font-medium transition-colors"
-              >
+              <a href="#processo" className="border border-white/30 hover:border-white/60 text-white/80 hover:text-white px-7 py-3.5 rounded font-medium transition-colors text-sm backdrop-blur-sm">
                 Ver como funciona
               </a>
             </div>
-          </div>
 
-          <div className="animate-slide-in-right hidden lg:block">
-            <div className="bg-white/4 border border-white/10 rounded-lg p-6">
-              <svg viewBox="0 0 440 260" fill="none" className="w-full h-auto">
-                <rect x="20" y="210" width="400" height="8" fill="#3A3F45" rx="2"/>
-                <rect x="20" y="80" width="14" height="130" fill="#3A3F45"/>
-                <rect x="406" y="80" width="14" height="130" fill="#3A3F45"/>
-                <rect x="88" y="90" width="10" height="120" fill="#4A4F55"/>
-                <rect x="160" y="90" width="10" height="120" fill="#4A4F55"/>
-                <rect x="232" y="90" width="10" height="120" fill="#4A4F55"/>
-                <rect x="304" y="90" width="10" height="120" fill="#4A4F55"/>
-                <rect x="376" y="90" width="10" height="120" fill="#4A4F55"/>
-                <rect x="20" y="80" width="400" height="12" fill="#2C3035"/>
-                <polygon points="220,20 20,80 420,80" fill="#2C3035" stroke="#E85D1A" strokeWidth="1.5"/>
-                <circle cx="220" cy="20" r="5" fill="#E85D1A"/>
-                <line x1="120" y1="50" x2="120" y2="80" stroke="#E85D1A" strokeWidth="1" strokeDasharray="3,3" opacity="0.6"/>
-                <line x1="220" y1="20" x2="220" y2="80" stroke="#E85D1A" strokeWidth="1" strokeDasharray="3,3" opacity="0.6"/>
-                <line x1="320" y1="50" x2="320" y2="80" stroke="#E85D1A" strokeWidth="1" strokeDasharray="3,3" opacity="0.6"/>
-                <rect x="180" y="150" width="80" height="60" fill="#1E2226" stroke="#4A4F55" strokeWidth="1.5"/>
-                <line x1="220" y1="150" x2="220" y2="210" stroke="#4A4F55" strokeWidth="1"/>
-                <rect x="50" y="115" width="50" height="35" fill="#1E2226" stroke="#4A4F55" strokeWidth="1.5"/>
-                <rect x="340" y="115" width="50" height="35" fill="#1E2226" stroke="#4A4F55" strokeWidth="1.5"/>
-                <text x="220" y="248" textAnchor="middle" fill="rgba(255,255,255,0.3)" fontFamily="Inter" fontSize="9" fontWeight="500">PLANTA ESQUEMÁTICA — PAVILHÃO INDUSTRIAL</text>
-                <line x1="20" y1="228" x2="420" y2="228" stroke="rgba(232,93,26,0.4)" strokeWidth="0.75"/>
-                <text x="220" y="240" textAnchor="middle" fill="#E85D1A" fontFamily="Inter" fontSize="8">até 60 m</text>
-              </svg>
-
-              <div className="flex gap-3 mt-5">
-                <div className="flex-1 bg-white/6 border border-white/10 rounded p-3 text-center">
-                  <span className="font-heading text-2xl font-bold text-[#E85D1A] block">30%</span>
-                  <span className="text-white/50 text-xs uppercase tracking-wider">mais rápido</span>
+            {/* Mini metrics */}
+            <div className="flex gap-8 border-t border-white/15 pt-8">
+              {[
+                { v: '300+', l: 'obras entregues' },
+                { v: '50+', l: 'anos de vida útil' },
+                { v: '5 anos', l: 'garantia estrutural' },
+              ].map(m => (
+                <div key={m.l}>
+                  <span className="font-heading text-2xl font-extrabold text-[#E85D1A] block">{m.v}</span>
+                  <span className="text-white/50 text-xs uppercase tracking-wider">{m.l}</span>
                 </div>
-                <div className="flex-1 bg-white/6 border border-white/10 rounded p-3 text-center">
-                  <span className="font-heading text-2xl font-bold text-[#E85D1A] block">50+</span>
-                  <span className="text-white/50 text-xs uppercase tracking-wider">anos de vida útil</span>
-                </div>
-                <div className="flex-1 bg-white/6 border border-white/10 rounded p-3 text-center">
-                  <span className="font-heading text-2xl font-bold text-[#E85D1A] block">300+</span>
-                  <span className="text-white/50 text-xs uppercase tracking-wider">obras entregues</span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
+
+        {/* Trust logos strip */}
+        <div className="relative border-t border-white/10 bg-[#1A1A18]/60 backdrop-blur-sm px-8 lg:px-16 py-5 flex items-center gap-6 flex-wrap">
+          <span className="text-xs font-semibold tracking-widest uppercase text-white/30 whitespace-nowrap">Clientes:</span>
+          {clientLogos.map(logo => (
+            <span key={logo} className="font-heading text-xs font-bold tracking-widest text-white/25">{logo}</span>
+          ))}
+        </div>
       </section>
 
-      {/* Trust Bar */}
-      <div className="bg-[#F2F0EC] border-y border-[rgba(44,48,53,0.12)] py-5 px-6">
-        <div className="max-w-[1160px] mx-auto flex items-center gap-6 flex-wrap">
-          <span className="text-xs font-semibold tracking-wider uppercase text-[#8A8A82] whitespace-nowrap">
-            Clientes que confiam:
-          </span>
-          <div className="flex items-center gap-4 flex-wrap">
-            {clientLogos.map((logo) => (
-              <span key={logo} className="font-heading text-sm font-bold tracking-wide text-[#8A8A82]/65">
-                {logo}
-              </span>
+      {/* ── Features Strip (like reference) ── */}
+      <section className="bg-[#2C3035] border-y border-white/5">
+        <div className="max-w-[1200px] mx-auto px-6 py-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+            {features.map(f => (
+              <div key={f.label} className="flex flex-col items-center text-center">
+                <div className="w-12 h-12 rounded-full border border-white/15 flex items-center justify-center mb-3">
+                  <f.icon className="w-5 h-5 text-white/70" strokeWidth={1.5}/>
+                </div>
+                <span className="font-heading text-sm font-bold text-white uppercase tracking-wider mb-1">{f.label}</span>
+                <p className="text-white/40 text-xs leading-snug">{f.desc}</p>
+              </div>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Products */}
-      <section id="produtos" className="py-20 bg-white">
-        <div className="max-w-[1160px] mx-auto px-6">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">
-            O que construímos
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#1A1A18] mb-4">
-            Estruturas para cada<br />necessidade industrial
+      {/* ── Our Solutions (like reference photo grid) ── */}
+      <section id="produtos" className="py-20 bg-[#F2F0EC]">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <p className="text-center text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">O que construímos</p>
+          <h2 className="font-heading text-center text-3xl sm:text-4xl font-extrabold text-[#1A1A18] mb-2">
+            NOSSAS SOLUÇÕES EM PRÉ-MOLDADO
           </h2>
-          <p className="text-lg text-[#5C5C58] max-w-md leading-relaxed mb-10">
-            Desenvolvemos projetos sob medida com concreto pré-moldado de alta resistência. Cada estrutura é calculada pela nossa equipe de engenharia.
+          <p className="text-center text-[#8A8A82] text-sm mb-10 max-w-lg mx-auto">
+            Cada estrutura é calculada pela nossa equipe de engenharia com concreto pré-moldado de alta resistência, adequada à operação do cliente.
           </p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.map((product) => (
-              <div key={product.title} className="border border-[rgba(44,48,53,0.12)] rounded-md overflow-hidden hover:shadow-lg transition-shadow">
-                <div className={`h-40 flex items-center justify-center ${product.thumb === 'warehouse' ? 'bg-[#EEF4EA]' : product.thumb === 'logistics' ? 'bg-[#EAF0F6]' : product.thumb === 'expansion' ? 'bg-[#F5F0EB]' : 'bg-[#F2F0EC]'}`}>
-                  <ProductThumb type={product.thumb} />
-                </div>
-                <div className="p-5">
-                  <h3 className="font-heading text-xl font-bold mb-2">{product.title}</h3>
-                  <p className="text-sm text-[#5C5C58] leading-relaxed mb-4">{product.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {product.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] font-semibold tracking-wider uppercase text-[#E85D1A] bg-[#E85D1A]/8 border border-[#E85D1A]/20 px-2 py-0.5 rounded-sm">
-                        {tag}
-                      </span>
-                    ))}
+          <div className="flex flex-wrap justify-center gap-4">
+            {solutions.map((s, i) => (
+              <div key={s.label} className="group cursor-pointer w-64">
+                <div className="relative overflow-hidden rounded" style={{paddingBottom: '70%'}}>
+                  {s.photo ? (
+                    <img src={s.photo} alt={s.label} className="absolute inset-0 w-full h-full object-cover object-center"/>
+                  ) : (
+                    <div className="absolute inset-0">
+                      <SolutionCard {...s} index={i}/>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"/>
+                  <div className="absolute bottom-0 left-0 right-0 p-3">
+                    <span className="font-heading text-white text-sm font-bold uppercase tracking-wide leading-tight block">{s.label}</span>
                   </div>
+                  <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#E85D1A] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"/>
                 </div>
               </div>
             ))}
@@ -399,24 +347,20 @@ function App() {
         </div>
       </section>
 
-      {/* Process */}
-      <section id="processo" className="py-20 bg-[#FAFAF8]">
-        <div className="max-w-[1160px] mx-auto px-6">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">
-            Como funciona
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#1A1A18] mb-4">
-            Do briefing à entrega<br />em 5 etapas
-          </h2>
-          <p className="text-lg text-[#5C5C58] max-w-md leading-relaxed mb-10">
-            Processo claro, prazos cumpridos e um interlocutor único do início ao fim. Sem surpresas.
+      {/* ── Process ── */}
+      <section id="processo" className="py-20 bg-white">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">Como funciona</p>
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#1A1A18] mb-2">DO BRIEFING À ENTREGA<br/>EM 5 ETAPAS</h2>
+          <p className="text-[#5C5C58] text-base mb-12 max-w-md">
+            Processo claro, prazos cumpridos e um interlocutor único do início ao fim.
           </p>
 
-          <div className="grid sm:grid-cols-3 lg:grid-cols-5 gap-6 relative">
-            <div className="hidden lg:block absolute top-8 left-8 right-8 h-px bg-[rgba(44,48,53,0.12)]" />
+          <div className="grid sm:grid-cols-3 lg:grid-cols-5 gap-8 relative">
+            <div className="hidden lg:block absolute top-7 left-8 right-8 h-px bg-[rgba(44,48,53,0.10)]"/>
             {processSteps.map((step, idx) => (
               <div key={step.num} className="relative">
-                <div className={`w-16 h-16 rounded-full flex items-center justify-center font-heading text-xl font-extrabold mb-5 border-4 border-[#FAFAF8] ${idx === 0 ? 'bg-[#E85D1A]' : 'bg-[#2C3035]'} text-white relative z-10`}>
+                <div className={`w-14 h-14 rounded-full flex items-center justify-center font-heading text-lg font-extrabold mb-5 border-4 border-white ${idx === 0 ? 'bg-[#E85D1A]' : 'bg-[#2C3035]'} text-white relative z-10`}>
                   {step.num}
                 </div>
                 <h3 className="font-heading text-lg font-bold mb-2">{step.title}</h3>
@@ -427,71 +371,65 @@ function App() {
         </div>
       </section>
 
-      {/* Diferenciais */}
+      {/* ── Diferenciais ── */}
       <section id="diferenciais" className="py-20 bg-[#2C3035]">
-        <div className="max-w-[1160px] mx-auto px-6">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">
-            Por que Engemar
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white mb-4">
-            Engenharia que não<br />cede em qualidade
-          </h2>
-          <p className="text-lg text-white/60 max-w-md leading-relaxed mb-10">
-            Cada decisão de projeto equilibra custo, prazo e durabilidade. É o que nos diferencia de estruturas metálicas e da construção convencional.
+        <div className="max-w-[1200px] mx-auto px-6">
+          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">Por que Engemar</p>
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white mb-2">ENGENHARIA QUE NÃO<br/>CEDE EM QUALIDADE</h2>
+          <p className="text-white/50 text-base mb-12 max-w-md">
+            Cada decisão equilibra custo, prazo e durabilidade — o que nos diferencia de estruturas metálicas e construção convencional.
           </p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {diferenciais.map((dif) => (
-              <div key={dif.title} className="bg-white/5 border border-white/10 rounded-md p-6">
-                <div className="w-12 h-12 rounded bg-[#E85D1A]/15 border border-[#E85D1A]/25 flex items-center justify-center mb-4">
-                  <dif.icon className="w-6 h-6 text-[#E85D1A]" strokeWidth={1.75} />
+              <div key={dif.title} className="bg-white/5 border border-white/8 rounded p-6 hover:bg-white/8 transition-colors">
+                <div className="w-10 h-10 rounded bg-[#E85D1A]/15 border border-[#E85D1A]/20 flex items-center justify-center mb-4">
+                  <dif.icon className="w-5 h-5 text-[#E85D1A]" strokeWidth={1.75}/>
                 </div>
                 <h3 className="font-heading text-lg font-bold text-white mb-2">{dif.title}</h3>
-                <p className="text-sm text-white/55 leading-relaxed">{dif.desc}</p>
+                <p className="text-sm text-white/50 leading-relaxed">{dif.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Metrics */}
-      <section className="py-16 bg-[#E85D1A]">
-        <div className="max-w-[1160px] mx-auto px-6">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
+      {/* ── Metrics ── */}
+      <section className="py-14 bg-[#E85D1A]">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
             {metrics.map((m) => (
               <div key={m.label} className="text-center">
                 <span className="font-heading text-4xl lg:text-5xl font-extrabold text-white block">{m.value}</span>
-                <span className="text-sm text-white/75 mt-1 block">{m.label}</span>
+                <span className="text-sm text-white/70 mt-1 block">{m.label}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section id="depoimentos" className="py-20 bg-[#F2F0EC]">
-        <div className="max-w-[1160px] mx-auto px-6">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">
-            Quem já construiu
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#1A1A18] mb-10">
-            O que nossos clientes<br />dizem sobre nós
-          </h2>
+      {/* ── Testimonials ── */}
+      <section id="depoimentos" className="py-20 bg-[#FAFAF8]">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">Quem já construiu</p>
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#1A1A18] mb-10">O QUE NOSSOS CLIENTES<br/>DIZEM SOBRE NÓS</h2>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {testimonials.map((t, idx) => (
-              <div key={idx} className="bg-white border border-[rgba(44,48,53,0.12)] rounded-md p-6">
-                <div className="text-[#E85D1A] text-base tracking-wider mb-4">
-                  {'★★★★★'}
+              <div key={idx} className="bg-white border border-[rgba(44,48,53,0.10)] rounded p-6">
+                <div className="flex gap-0.5 mb-4">
+                  {Array.from({length:5}).map((_,i) => (
+                    <svg key={i} className="w-4 h-4 fill-[#E85D1A]" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  ))}
                 </div>
                 <p className="text-[#1A1A18] leading-relaxed italic text-sm mb-5">"{t.quote}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#2C3035] flex items-center justify-center font-heading font-bold text-white text-sm">
-                    {t.author.split(' ').map(n => n[0]).slice(0, 2).join('')}
+                <div className="flex items-center gap-3 border-t border-[rgba(44,48,53,0.08)] pt-4">
+                  <div className="w-9 h-9 rounded-full bg-[#2C3035] flex items-center justify-center font-heading font-bold text-white text-xs">
+                    {t.author.split(' ').map(n => n[0]).slice(0,2).join('')}
                   </div>
                   <div>
                     <span className="block font-semibold text-sm">{t.author}</span>
-                    <span className="text-xs text-[#5C5C58]">{t.role}</span>
+                    <span className="text-xs text-[#8A8A82]">{t.role}</span>
                   </div>
                 </div>
               </div>
@@ -500,36 +438,27 @@ function App() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* ── FAQ ── */}
       <section id="faq" className="py-20 bg-white">
-        <div className="max-w-[1160px] mx-auto px-6">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">
-            Dúvidas frequentes
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#1A1A18] mb-10">
-            Perguntas que chegam<br />antes do orçamento
-          </h2>
+        <div className="max-w-[1200px] mx-auto px-6">
+          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-3">Dúvidas frequentes</p>
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#1A1A18] mb-10">PERGUNTAS QUE CHEGAM<br/>ANTES DO ORÇAMENTO</h2>
 
           <div className="max-w-2xl">
             {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className={`border-b border-[rgba(44,48,53,0.12)] py-5 ${idx === 0 ? 'border-t' : ''}`}
-              >
+              <div key={idx} className={`border-b border-[rgba(44,48,53,0.10)] py-5 ${idx === 0 ? 'border-t' : ''}`}>
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full flex justify-between items-center font-heading text-lg font-bold text-left"
+                  className="w-full flex justify-between items-center font-heading text-lg font-bold text-left gap-4"
                 >
                   {faq.q}
-                  {openFaq === idx ? (
-                    <Minus className="w-5 h-5 text-[#E85D1A] flex-shrink-0" />
-                  ) : (
-                    <Plus className="w-5 h-5 text-[#E85D1A] flex-shrink-0" />
-                  )}
+                  {openFaq === idx
+                    ? <Minus className="w-4 h-4 text-[#E85D1A] flex-shrink-0"/>
+                    : <Plus className="w-4 h-4 text-[#E85D1A] flex-shrink-0"/>}
                 </button>
-                <div className={`faq-content ${openFaq === idx ? 'open' : ''}`}>
-                  <div className="text-sm text-[#5C5C58] leading-relaxed pt-3">
-                    {faq.a}
+                <div className="faq-content" style={{display:'grid', gridTemplateRows: openFaq === idx ? '1fr' : '0fr', transition:'grid-template-rows 0.3s ease-out'}}>
+                  <div style={{overflow:'hidden'}}>
+                    <p className="text-sm text-[#5C5C58] leading-relaxed pt-3">{faq.a}</p>
                   </div>
                 </div>
               </div>
@@ -538,134 +467,151 @@ function App() {
         </div>
       </section>
 
-      {/* Contact CTA */}
-      <section id="contato" className="py-24 bg-[#2C3035] relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_100%,rgba(232,93,26,0.18),transparent)]" />
-        <div className="max-w-2xl mx-auto px-6 relative text-center">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A]/90 mb-3">
-            Vamos começar
-          </p>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
-            Solicite seu orçamento<br />sem compromisso
-          </h2>
-          <p className="text-white/60 mb-10">
-            Preencha o formulário e nosso engenheiro entra em contato em até 24 horas com uma análise preliminar gratuita.
-          </p>
+      {/* ── Contact CTA ── */}
+      <section id="contato" className="bg-[#1A1A18] relative overflow-hidden">
+        <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2">
 
-          {formSubmitted ? (
-            <div className="bg-[#2C3035] text-white py-4 px-6 rounded font-semibold">
-              Enviado! Entraremos em contato em breve.
-            </div>
-          ) : (
-            <form onSubmit={handleFormSubmit} className="grid sm:grid-cols-2 gap-4 text-left">
-              <input
-                type="text"
-                placeholder="Nome completo"
-                required
-                className="w-full px-4 py-3 rounded bg-white/7 border border-white/15 text-white text-sm placeholder:text-white/35 focus:border-[#E85D1A] outline-none transition-colors"
-              />
-              <input
-                type="text"
-                placeholder="Empresa"
-                className="w-full px-4 py-3 rounded bg-white/7 border border-white/15 text-white text-sm placeholder:text-white/35 focus:border-[#E85D1A] outline-none transition-colors"
-              />
-              <input
-                type="tel"
-                placeholder="WhatsApp"
-                required
-                className="w-full px-4 py-3 rounded bg-white/7 border border-white/15 text-white text-sm placeholder:text-white/35 focus:border-[#E85D1A] outline-none transition-colors"
-              />
-              <input
-                type="email"
-                placeholder="E-mail"
-                required
-                className="w-full px-4 py-3 rounded bg-white/7 border border-white/15 text-white text-sm placeholder:text-white/35 focus:border-[#E85D1A] outline-none transition-colors"
-              />
-              <select
-                required
-                className="w-full sm:col-span-2 px-4 py-3 rounded bg-white/7 border border-white/15 text-white text-sm focus:border-[#E85D1A] outline-none transition-colors"
-              >
-                <option value="" className="bg-[#2C3035]">Tipo de estrutura</option>
-                <option className="bg-[#2C3035]">Galpão industrial</option>
-                <option className="bg-[#2C3035]">Armazém / câmara fria</option>
-                <option className="bg-[#2C3035]">Centro de distribuição</option>
-                <option className="bg-[#2C3035]">Expansão de estrutura existente</option>
-                <option className="bg-[#2C3035]">Outro</option>
-              </select>
-              <input
-                type="text"
-                placeholder="Área aproximada (m²) e cidade do terreno"
-                className="w-full sm:col-span-2 px-4 py-3 rounded bg-white/7 border border-white/15 text-white text-sm placeholder:text-white/35 focus:border-[#E85D1A] outline-none transition-colors"
-              />
-              <button
-                type="submit"
-                className="w-full sm:col-span-2 bg-[#E85D1A] hover:bg-[#C44E12] text-white py-3 rounded font-semibold transition-colors flex items-center justify-center gap-2"
-              >
-                Solicitar orçamento grátis <ChevronRight className="w-4 h-4" />
-              </button>
-            </form>
-          )}
+          {/* Left: info */}
+          <div className="px-8 lg:px-16 py-20 border-r border-white/8">
+            <p className="text-xs font-semibold tracking-widest uppercase text-[#E85D1A] mb-4">Fale com um engenheiro</p>
+            <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-white leading-none mb-6">
+              SOLICITE SEU<br/>ORÇAMENTO<br/><span className="text-[#E85D1A]">SEM COMPROMISSO</span>
+            </h2>
+            <p className="text-white/50 text-sm leading-relaxed mb-10 max-w-xs">
+              Nosso engenheiro entra em contato em até 24 horas com uma análise preliminar gratuita do seu projeto.
+            </p>
 
-          <p className="mt-5 text-xs text-white/30">
-            Seus dados são confidenciais e não serão compartilhados com terceiros.
-          </p>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-[#111] py-12 px-6">
-        <div className="max-w-[1160px] mx-auto">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
-            <div>
-              <a href="#" className="font-heading text-xl font-extrabold text-white mb-3 block">
-                ENGE<span className="text-[#E85D1A]">MAR</span>
-              </a>
-              <p className="text-sm text-white/50 leading-relaxed max-w-xs">
-                Soluções em pavilhões pré-moldados de concreto para a indústria brasileira. Engenharia, fabricação e montagem com responsabilidade técnica própria.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-heading text-sm font-bold uppercase tracking-wide text-white/85 mb-4">Produtos</h4>
-              <ul className="space-y-2">
-                <li><a href="#produtos" className="text-sm text-white/50 hover:text-white/85 transition-colors">Galpões industriais</a></li>
-                <li><a href="#produtos" className="text-sm text-white/50 hover:text-white/85 transition-colors">Armazéns</a></li>
-                <li><a href="#produtos" className="text-sm text-white/50 hover:text-white/85 transition-colors">CD logístico</a></li>
-                <li><a href="#produtos" className="text-sm text-white/50 hover:text-white/85 transition-colors">Expansão modular</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-heading text-sm font-bold uppercase tracking-wide text-white/85 mb-4">Empresa</h4>
-              <ul className="space-y-2">
-                <li><a href="#diferenciais" className="text-sm text-white/50 hover:text-white/85 transition-colors">Diferenciais</a></li>
-                <li><a href="#processo" className="text-sm text-white/50 hover:text-white/85 transition-colors">Como funciona</a></li>
-                <li><a href="#depoimentos" className="text-sm text-white/50 hover:text-white/85 transition-colors">Clientes</a></li>
-                <li><a href="#faq" className="text-sm text-white/50 hover:text-white/85 transition-colors">FAQ</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-heading text-sm font-bold uppercase tracking-wide text-white/85 mb-4">Contato</h4>
-              <ul className="space-y-2">
-                <li><a href="tel:+554130000000" className="text-sm text-white/50 hover:text-white/85 transition-colors">(41) 3000-0000</a></li>
-                <li><a href="mailto:comercial@engemar.com.br" className="text-sm text-white/50 hover:text-white/85 transition-colors">comercial@engemar.com.br</a></li>
-                <li><span className="text-sm text-white/50">Curitiba, PR</span></li>
-                <li><a href="#contato" className="text-sm text-white/50 hover:text-white/85 transition-colors">Solicitar orçamento</a></li>
-              </ul>
+            <div className="space-y-5">
+              {[
+                { icon: '📞', label: 'Telefone', value: '(48) 99977-3095' },
+                { icon: '✉️', label: 'E-mail', value: 'comercial@engemar.com.br' },
+                { icon: '📍', label: 'Localização', value: 'BR-101, Km 441 - Jaguarari, Santa Rosa do Sul - SC, 88965-000' },
+              ].map(c => (
+                <div key={c.label} className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded bg-[#E85D1A]/10 border border-[#E85D1A]/20 flex items-center justify-center text-base flex-shrink-0">
+                    {c.icon}
+                  </div>
+                  <div>
+                    <span className="block text-xs text-white/30 uppercase tracking-wider mb-0.5">{c.label}</span>
+                    <span className="text-white/80 text-sm">{c.value}</span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="text-xs text-white/50">© 2025 Engemar. Todos os direitos reservados.</span>
-            <span className="text-xs bg-white/6 px-3 py-1 rounded text-white/40">CREA-PR 000.000-0</span>
+          {/* Right: form */}
+          <div className="px-8 lg:px-16 py-20 bg-[#2C3035]/50">
+            {formSubmitted ? (
+              <div className="h-full flex flex-col items-center justify-center text-center">
+                <div className="w-16 h-16 rounded-full bg-[#E85D1A]/15 border border-[#E85D1A]/30 flex items-center justify-center mb-4">
+                  <ChevronRight className="w-7 h-7 text-[#E85D1A]"/>
+                </div>
+                <h3 className="font-heading text-2xl font-bold text-white mb-2">Mensagem enviada!</h3>
+                <p className="text-white/50 text-sm">Entraremos em contato em até 24 horas.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleFormSubmit} className="space-y-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs text-white/40 uppercase tracking-wider mb-1.5">Nome completo *</label>
+                    <input name="nome" type="text" required className="w-full px-4 py-3 rounded-sm bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/20 focus:border-[#E85D1A] outline-none transition-colors"/>
+                  </div>
+                  <div>
+                    <label className="block text-xs text-white/40 uppercase tracking-wider mb-1.5">Empresa</label>
+                    <input name="empresa" type="text" className="w-full px-4 py-3 rounded-sm bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/20 focus:border-[#E85D1A] outline-none transition-colors"/>
+                  </div>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs text-white/40 uppercase tracking-wider mb-1.5">WhatsApp *</label>
+                    <input name="whatsapp" type="tel" required className="w-full px-4 py-3 rounded-sm bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/20 focus:border-[#E85D1A] outline-none transition-colors"/>
+                  </div>
+                  <div>
+                    <label className="block text-xs text-white/40 uppercase tracking-wider mb-1.5">E-mail *</label>
+                    <input name="email" type="email" required className="w-full px-4 py-3 rounded-sm bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/20 focus:border-[#E85D1A] outline-none transition-colors"/>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs text-white/40 uppercase tracking-wider mb-1.5">Tipo de estrutura *</label>
+                  <select name="tipo" required className="w-full px-4 py-3 rounded-sm bg-white/5 border border-white/10 text-white/70 text-sm focus:border-[#E85D1A] outline-none transition-colors">
+                    <option value="" className="bg-[#2C3035]">Selecione...</option>
+                    <option className="bg-[#2C3035]">Galpão industrial</option>
+                    <option className="bg-[#2C3035]">Armazém / câmara fria</option>
+                    <option className="bg-[#2C3035]">Centro de distribuição</option>
+                    <option className="bg-[#2C3035]">Expansão de estrutura existente</option>
+                    <option className="bg-[#2C3035]">Outro</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs text-white/40 uppercase tracking-wider mb-1.5">Área aproximada e cidade</label>
+                  <input name="area" type="text" placeholder="Ex: 2.000 m² — Santa Rosa do Sul, SC" className="w-full px-4 py-3 rounded-sm bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/20 focus:border-[#E85D1A] outline-none transition-colors"/>
+                </div>
+                <button type="submit" className="w-full bg-[#E85D1A] hover:bg-[#C44E12] text-white py-4 rounded-sm font-semibold transition-colors flex items-center justify-center gap-2 text-sm tracking-wide mt-2">
+                  SOLICITAR ORÇAMENTO GRÁTIS <ChevronRight className="w-4 h-4"/>
+                </button>
+                <p className="text-xs text-white/20 text-center">Seus dados são confidenciais e não serão compartilhados.</p>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Footer ── */}
+      <footer className="bg-[#111] py-12 px-6">
+        <div className="max-w-[1200px] mx-auto">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+            <div>
+              <a href="#" className="mb-3 block">
+                <img
+                  src="/WhatsApp Image 2026-06-30 at 14.24.09.jpeg"
+                  alt="Engemar Pavilhão Pré-Moldados"
+                  className="h-16 w-auto object-contain"
+                  style={{ filter: 'invert(1)', mixBlendMode: 'screen' }}
+                />
+              </a>
+              <p className="text-sm text-white/45 leading-relaxed">
+                Soluções em pavilhões pré-moldados de concreto para a indústria brasileira. Engenharia, fabricação e montagem.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-white/70 mb-4">Produtos</h4>
+              <ul className="space-y-2">
+                {['Galpões industriais','Armazéns','CD logístico','Expansão modular'].map(p => (
+                  <li key={p}><a href="#produtos" className="text-sm text-white/40 hover:text-white/70 transition-colors">{p}</a></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-white/70 mb-4">Empresa</h4>
+              <ul className="space-y-2">
+                {[['Diferenciais','#diferenciais'],['Como funciona','#processo'],['Clientes','#depoimentos'],['FAQ','#faq']].map(([l,h]) => (
+                  <li key={l}><a href={h} className="text-sm text-white/40 hover:text-white/70 transition-colors">{l}</a></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-heading text-xs font-bold uppercase tracking-widest text-white/70 mb-4">Contato</h4>
+              <ul className="space-y-2">
+                <li className="flex items-center gap-2 text-sm text-white/40"><Phone className="w-3.5 h-3.5"/>(48) 99977-3095</li>
+                <li className="flex items-center gap-2 text-sm text-white/40"><Mail className="w-3.5 h-3.5"/>comercial@engemar.com.br</li>
+                <li className="flex items-center gap-2 text-sm text-white/40"><MapPin className="w-3.5 h-3.5"/>Santa Rosa do Sul, SC</li>
+              </ul>
+            </div>
+          </div>
+          <div className="pt-6 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span className="text-xs text-white/30">© 2025 Engemar. Todos os direitos reservados.</span>
+            <span className="text-xs bg-white/5 px-3 py-1 rounded text-white/30">CREA-PR 000.000-0</span>
           </div>
         </div>
       </footer>
 
-      {/* WhatsApp Float */}
+      {/* ── WhatsApp Float ── */}
       <a
-        href="https://wa.me/5541300000000?text=Olá,%20quero%20solicitar%20um%20orçamento%20de%20pavilhão%20pré-moldado."
+        href="https://wa.me/5548999773095?text=Olá,%20quero%20solicitar%20um%20orçamento%20de%20pavilhão%20pré-moldado."
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-7 right-7 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50 animate-pulse-glow"
+        className="fixed bottom-7 right-7 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50"
         aria-label="WhatsApp"
       >
         <svg viewBox="0 0 24 24" className="w-7 h-7 fill-white">
